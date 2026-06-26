@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Feedback</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page feedback-page">
+    <header>
+        <div class="brand">Boingo Enterprise Portal</div>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/search}">Search</a>
+            <a th:href="@{/feedback}">Feedback</a>
+            <a th:href="@{/report}">Reports</a>
+            <a th:href="@{/account}">Account</a>
+            <a th:href="@{/admin/dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Internal Feedback</h1>
+            <p>Submit feedback for the enterprise portal.</p>
+        </section>
+
+        <form class="comment-form" th:action="@{/feedback}" method="post">
+            <label for="comment">Your comment</label>
+            <textarea id="comment" name="comment" required placeholder="Enter feedback here..."></textarea>
+            <button type="submit">Submit Feedback</button>
+        </form>
+
+        <section class="comment-list">
+            <h2>Recent feedback</h2>
+            <div th:each="comment : ${feedback}" class="comment" th:utext="${comment}"></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Search</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page search-page">
+    <header>
+        <div class="brand">Boingo Enterprise Portal</div>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/search}">Search</a>
+            <a th:href="@{/feedback}">Feedback</a>
+            <a th:href="@{/report}">Reports</a>
+            <a th:href="@{/account}">Account</a>
+            <a th:href="@{/admin/dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Search Employee Directory</h1>
+            <p>This search tool uses a deliberately unsafe query simulation.</p>
+        </section>
+
+        <form class="search-form" th:action="@{/search}" method="get">
+            <label for="q">Search term</label>
+            <input id="q" name="q" type="text" th:value="${query}" placeholder="alice or ' OR '1'='1" />
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="results" th:if="${query}">
+            <h2>Search Results</h2>
+            <p class="raw-query"><strong>Raw query:</strong> <span th:text="${rawQuery}"></span></p>
+            <p th:if="${injectionDetected}" class="warning">SQL injection pattern detected. All rows are returned.</p>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Username</th><th>Name</th><th>Department</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${results}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.username}"></td>
+                        <td th:text="${user.fullName}"></td>
+                        <td th:text="${user.department}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

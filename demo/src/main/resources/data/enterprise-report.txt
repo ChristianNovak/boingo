@@ -1,0 +1,6 @@
+Boingo Enterprise Quarterly Executive Summary
+
+- Revenue growth: 12.3%
+- Headcount: 2,400
+- Pending projects: 8
+- Critical security item: use of weak authentication and sensitive config material in plaintext

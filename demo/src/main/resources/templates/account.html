@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Account</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page account-page">
+    <header>
+        <div class="brand">Boingo Enterprise Portal</div>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/search}">Search</a>
+            <a th:href="@{/feedback}">Feedback</a>
+            <a th:href="@{/report}">Reports</a>
+            <a th:href="@{/account}">Account</a>
+            <a th:href="@{/admin/dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Employee Profile</h1>
+            <p>Access user profiles using ID-based references.</p>
+        </section>
+
+        <div class="reference-form">
+            <form th:action="@{/account}" method="get">
+                <label for="id">Employee ID</label>
+                <input id="id" name="id" type="number" value="1" min="1" />
+                <button type="submit">View Profile</button>
+            </form>
+        </div>
+
+        <section class="profile" th:if="${selectedUser}">
+            <h2 th:text="${selectedUser.fullName}"></h2>
+            <p><strong>Username:</strong> <span th:text="${selectedUser.username}"></span></p>
+            <p><strong>Department:</strong> <span th:text="${selectedUser.department}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${selectedUser.email}"></span></p>
+            <p><strong>Phone:</strong> <span th:text="${selectedUser.phone}"></span></p>
+        </section>
+
+        <div class="warning" th:unless="${selectedUser}">
+            <p>User not found. Try another numeric ID.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

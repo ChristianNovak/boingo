@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Reports</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page report-page">
+    <header>
+        <div class="brand">Boingo Enterprise Portal</div>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/search}">Search</a>
+            <a th:href="@{/feedback}">Feedback</a>
+            <a th:href="@{/report}">Reports</a>
+            <a th:href="@{/account}">Account</a>
+            <a th:href="@{/admin/dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Report Viewer</h1>
+            <p>Read files from the server file system.</p>
+        </section>
+
+        <form class="report-form" th:action="@{/report}" method="get">
+            <label for="file">File name</label>
+            <input id="file" name="file" type="text" placeholder="enterprise-report.txt" th:value="${file}" />
+            <button type="submit">Load Report</button>
+        </form>
+
+        <section class="report-content" th:if="${content}">
+            <h2>File contents</h2>
+            <pre th:text="${content}"></pre>
+        </section>
+    </main>
+</div>
+</body>
+</html>

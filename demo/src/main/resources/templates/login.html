@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page login-page">
+    <div class="panel">
+        <h1>Boingo Enterprise Portal</h1>
+        <p>Enter your credentials to continue.</p>
+        <form action="#" th:action="@{/login}" method="post">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="alice" required />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Password123!" required />
+
+            <label for="role">Role</label>
+            <select id="role" name="role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit">Sign In</button>
+        </form>
+        <div class="status" th:if="${error}">
+            <strong th:text="${error}"></strong>
+        </div>
+        <div class="hint">
+            <p>Try credentials: <strong>alice / Password123!</strong></p>
+            <p>This login page is intentionally brittle and allows weak authorization behavior.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

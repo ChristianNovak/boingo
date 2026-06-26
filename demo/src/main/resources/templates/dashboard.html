@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page dashboard-page">
+    <header>
+        <div class="brand">Boingo Enterprise Portal</div>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/search}">Search</a>
+            <a th:href="@{/feedback}">Feedback</a>
+            <a th:href="@{/report}">Reports</a>
+            <a th:href="@{/account}">Account</a>
+            <a th:href="@{/admin/dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Enterprise Security Training Portal</h1>
+            <p>Welcome to a deliberately vulnerable enterprise-style portal. Explore the pages below to see common application security issues in action.</p>
+        </section>
+
+        <section class="info">
+            <div class="card">
+                <h2>Current user</h2>
+                <p th:if="${currentUser}">
+                    <strong th:text="${currentUser.fullName}"></strong><br />
+                    <span th:text="${currentUser.department}"></span><br />
+                    <span th:text="${currentUser.email}"></span>
+                </p>
+                <p th:unless="${currentUser}">Not logged in. <a th:href="@{/login}">Sign in</a>.</p>
+            </div>
+            <div class="card">
+                <h2>Training goals</h2>
+                <ul>
+                    <li>Broken Auth &amp; Session Management</li>
+                    <li>SQL Injection</li>
+                    <li>XSS &amp; IDOR</li>
+                    <li>Path Traversal</li>
+                    <li>Broken Access Control</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Enterprise style links</h2>
+                <ul>
+                    <li><a th:href="@{/search}">Search employee directory</a></li>
+                    <li><a th:href="@{/feedback}">Submit internal feedback</a></li>
+                    <li><a th:href="@{/report}">View sensitive reports</a></li>
+                </ul>
+                <p th:if="${isAdmin}"><strong>Admin access granted.</strong></p>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

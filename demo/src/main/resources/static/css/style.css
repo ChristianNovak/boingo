@@ -1,0 +1,155 @@
+:root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --primary: #1167b1;
+    --accent: #ff8c42;
+    --text: #1f2d3d;
+    --muted: #6b7b8c;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid #dfe3ea;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+nav a {
+    margin-left: 1rem;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.panel,
+.card,
+.hero,
+.comment-form,
+.reference-form,
+.report-form,
+.profile,
+.admin-details,
+.warning {
+    background: var(--surface);
+    border: 1px solid #e5e9f0;
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    margin: 0 0 0.75rem;
+}
+
+.hero p,
+.card p,
+.warning p,
+.status {
+    margin: 0;
+    color: var(--muted);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d0d7e6;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    background: #fff;
+    color: var(--text);
+}
+
+button {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.95rem 1.25rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #0f5a98;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+thead th {
+    text-align: left;
+    border-bottom: 1px solid #e5e9f0;
+    padding-bottom: 0.75rem;
+}
+
+tbody td {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #f0f3f8;
+}
+
+.comment {
+    padding: 1rem;
+    border: 1px solid #edf1f7;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    background: #fafbff;
+}
+
+.warning {
+    border-color: #ffd7d2;
+    background: #fff4f2;
+    color: #b0382d;
+}
+
+.status {
+    margin-top: 1rem;
+    color: #b0382d;
+}
+
+.login-page .panel {
+    max-width: 480px;
+    margin: 5rem auto;
+}
+
+.login-page h1 {
+    margin-bottom: 0.5rem;
+}
+
+.login-page .hint {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Boingo Enterprise Portal - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="page admin-page">
+    <header>
+        <div class="brand">Boingo Enterprise Portal</div>
+        <nav>
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/search}">Search</a>
+            <a th:href="@{/feedback}">Feedback</a>
+            <a th:href="@{/report}">Reports</a>
+            <a th:href="@{/account}">Account</a>
+            <a th:href="@{/admin/dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" th:if="${isAdmin}">
+            <h1>Admin Control Panel</h1>
+            <p>Welcome to the administration portal. This area requires a higher privilege role.</p>
+        </section>
+
+        <section class="warning" th:unless="${isAdmin}">
+            <h1>Access Denied</h1>
+            <p>You do not have permission to view this page. Change the role value in the login form to bypass broken authorization.</p>
+        </section>
+
+        <section class="admin-details" th:if="${isAdmin}">
+            <h2>Enterprise secrets</h2>
+            <pre>API token: 7d4f2c9a-enterprise-demo-42</pre>
+            <p>Note: This admin page is accessible if the session role is set to <strong>admin</strong>, even without an actual authorization backend.</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>
